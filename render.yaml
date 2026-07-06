@@ -1,0 +1,13 @@
+# Render Blueprint — статическая страница исследования TYPICAL
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: modern-leaders-2026
+    runtime: static
+    # Публикуем корень репозитория как есть
+    staticPublishPath: .
+    # index.html отдаётся на корне / автоматически — rewrite не нужен
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

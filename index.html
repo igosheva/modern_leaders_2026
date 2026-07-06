@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Современные руководители — кто они? Исследование TYPICAL · 2025</title>
+<meta name="description" content="Исследование TYPICAL: около 200 руководителей. Кто такие современные руководители — компетенции, мотивация, доход, стресс и AI в управленческой работе. Волна 2025.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+/* ==========================================================================
+   Страница-исследование TYPICAL — волна 2025
+   Стиль 1-в-1 по «Фирменный стиль — страница исследования.md»
+   (наследует дизайн-систему сайта: fonts.css + tokens.css).
+   Все цвета/радиусы через токены с фолбэками — страница самодостаточна.
+   ========================================================================== */
+:root{
+  --ink: #1F2630;
+  --grey: #F2F2F2;
+  --white: #FFFFFF;
+  --coral: #FF743D;
+  --muted: #8F959D;
+  --green: #0E5146;
+  --purple: #A9A2FF;      /* заливка диаграмм */
+  --lavender: #E7E7FF;    /* фон блока скачивания */
+  --lavender-2: #DBDCFF;
+  --radius: 5px;
+  --fbook: "Suisseintl book","Suisseintl Regular",sans-serif;
+  --fbody: "Suisseintl Regular",sans-serif;
+  --fmedium: "Suisseintl Medium",sans-serif;
+  --wrap: 82vw;
+  --wrap-max: 1180px;
+  --sec: clamp(44px, 4.2vw, 60px);   /* ритм между разделами */
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--grey); color:var(--ink);
+  font-family:var(--fbody); font-size:1.0625rem; line-height:1.55;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+a{color:inherit;}
+img,svg{max-width:100%;}
+h1,h2,h3{margin:0; font-family:var(--fbook); font-weight:400; letter-spacing:-0.02em; color:var(--ink);}
+h1{font-size:clamp(2.5rem, 4vw, 3.625rem); line-height:1.0;}         /* 58px @1440 */
+h2{font-size:clamp(2rem, 3.3vw, 3rem);   line-height:1.04;}          /* 48px @1440 */
+h3{font-size:clamp(1.25rem, 1.7vw, 1.5rem); line-height:1.15;}      /* 24px */
+p{margin:0 0 1em;}
+strong,b{font-family:var(--fmedium); font-weight:400;}
+
+.wrap{width:var(--wrap); max-width:var(--wrap-max); margin-inline:auto;}
+.coral{color:var(--coral);}
+.lead{font-size:clamp(1.2rem,1.5vw,1.5rem); line-height:1.4; max-width:36ch;}
+.lead--green{color:var(--green);}
+.note{color:var(--muted); font-size:0.9rem; line-height:1.45;}
+.delta{
+  display:inline-block; font-family:var(--fmedium); font-size:.68rem; letter-spacing:.04em;
+  text-transform:uppercase; color:var(--muted); border:1px solid #d9dade;
+  border-radius:var(--radius); padding:.16em .5em; vertical-align:middle; margin-left:.4em;
+  white-space:nowrap;
+}
+
+/* ---------- Верхняя строка «Назад» ---------- */
+.topbar{padding-top:clamp(20px,2.4vw,34px);}
+.back{
+  display:inline-flex; align-items:center; gap:.5rem; font-family:var(--fmedium);
+  font-size:.95rem; text-decoration:none; color:var(--ink); transition:opacity .2s;
+}
+.back:hover{opacity:.55;}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:clamp(20px,2vw,28px); padding-bottom:var(--sec);}
+.hero__grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch;
+}
+.hero__card{
+  background:var(--white); border-radius:var(--radius);
+  padding:clamp(28px,3vw,48px); display:flex; flex-direction:column; justify-content:center;
+}
+.hero__eyebrow{
+  display:inline-block; font-family:var(--fmedium); font-size:.82rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted); margin-bottom:1.2rem;
+}
+.hero__title{max-width:16ch; margin-bottom:1.2rem;}
+.hero__facts{display:flex; flex-wrap:wrap; gap:1.6rem; margin-top:.4rem;}
+.hero__fact b{display:block; font-family:var(--fbook); font-size:2rem; line-height:1; letter-spacing:-.02em;}
+.hero__fact span{display:block; color:var(--muted); font-size:.9rem; margin-top:.35rem;}
+.hero__visual{
+  background:var(--ink); border-radius:var(--radius);
+  display:flex; align-items:center; justify-content:center; min-height:320px; overflow:hidden;
+}
+.hero__visual svg{width:52%; height:auto; color:#fff;}
+
+/* ---------- Плавающее «Оглавление» (sticky ToC) ---------- */
+.toc{position:fixed; top:24px; right:max(24px, calc((100vw - var(--wrap-max))/2 + 8px)); z-index:60;}
+.toc__btn{
+  display:inline-flex; align-items:center; gap:.5rem; background:var(--white);
+  border:1px solid #d9dade; border-radius:var(--radius); padding:.6rem .95rem;
+  font-family:var(--fmedium); font-size:.9rem; color:var(--ink); cursor:pointer; transition:border-color .2s;
+}
+.toc__btn:hover{border-color:var(--ink);}
+.toc__btn::after{content:""; width:.42rem; height:.42rem; border-right:1.6px solid currentColor;
+  border-bottom:1.6px solid currentColor; transform:rotate(45deg) translateY(-1px); transition:transform .2s;}
+.toc.is-open .toc__btn::after{transform:rotate(-135deg) translateY(1px);}
+.toc__list{
+  list-style:none; margin:.5rem 0 0; padding:.5rem; background:var(--white);
+  border:1px solid #d9dade; border-radius:var(--radius); width:19rem; max-height:70vh; overflow:auto;
+  opacity:0; visibility:hidden; transform:translateY(-6px); transition:all .18s;
+}
+.toc.is-open .toc__list{opacity:1; visibility:visible; transform:none;}
+.toc__list a{display:flex; gap:.6rem; padding:.42rem .55rem; text-decoration:none; font-size:.92rem;
+  color:var(--ink); border-radius:var(--radius); line-height:1.25;}
+.toc__list a:hover{background:var(--grey);}
+.toc__list a .n{color:var(--coral); font-variant-numeric:tabular-nums; flex:0 0 auto;}
+.toc__group{padding:.9rem .55rem .35rem; font-family:var(--fmedium); font-size:.72rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted);}
+.toc__group:first-child{padding-top:.35rem;}
+@media (max-width:1100px){ .toc{right:16px; top:16px;} }
+@media (max-width:767px){ .toc__list{width:min(78vw,19rem);} }
+
+/* ---------- Разделы ---------- */
+.section{padding-block:var(--sec);}
+.section + .section{border-top:1px solid #e4e4e4;}
+.section__head{max-width:26ch; margin-bottom:clamp(24px,2.4vw,40px);}
+.section__num{display:block; font-family:var(--fbook); color:var(--coral); font-size:1.1rem; margin-bottom:.6rem; letter-spacing:0;}
+.grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,3.5vw,64px); align-items:start;}
+.grid2--textleft{grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);}
+.prose p{max-width:52ch;}
+.prose .lead{margin-bottom:1rem;}
+.takeaway{
+  max-width:58ch; margin-top:clamp(22px,2.2vw,34px);
+  border-left:2px solid var(--coral); padding-left:clamp(16px,1.4vw,22px);
+  font-family:var(--fbook); font-size:clamp(1.12rem,1.35vw,1.3rem);
+  line-height:1.36; letter-spacing:-.01em; color:var(--ink);
+}
+.takeaway::before{
+  content:"Вывод"; display:block; margin-bottom:.5rem;
+  font-family:var(--fmedium); font-size:.72rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted);
+}
+.takeaway strong{color:var(--coral); font-family:var(--fbook); font-weight:400; letter-spacing:-.01em;}
+
+/* ---------- Разделитель смысловых групп внутри раздела ---------- */
+.grouphead{margin-bottom:clamp(24px,2.6vw,40px); padding-bottom:clamp(14px,1.4vw,20px); border-bottom:1px solid #e0e0e0;}
+.grouphead__eyebrow{display:block; font-family:var(--fmedium); font-size:.78rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--coral); margin-bottom:.55rem;}
+.grouphead h3{font-size:clamp(1.5rem,1.9vw,1.75rem); line-height:1.1;}
+.grouphead p{color:var(--muted); max-width:56ch; margin:.55rem 0 0;}
+.grouphead + .grid2{margin-top:0;}
+
+/* ---------- Списки статистики (коралловый %) ---------- */
+.stats{list-style:none; margin:0; padding:0; display:grid; gap:.7rem;}
+.stats li{display:grid; grid-template-columns:5.5rem 1fr; align-items:baseline; gap:.9rem;}
+.stats__num{font-family:var(--fbook); color:var(--coral); font-size:1.15rem; letter-spacing:-.01em; text-align:right;}
+.stats__label{line-height:1.35;}
+
+/* ---------- Бар-чарты (сиреневая заливка) ---------- */
+.bars{list-style:none; margin:0; padding:0; display:grid; gap:.85rem;}
+.bars__cap{font-family:var(--fmedium); font-size:.78rem; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:1rem;}
+.bar{display:grid; grid-template-columns:1fr; gap:.32rem;}
+.bar__top{display:flex; justify-content:space-between; align-items:baseline; gap:1rem;}
+.bar__label{line-height:1.25;}
+.bar__val{font-family:var(--fbook); color:var(--coral); font-size:1.02rem; flex:0 0 auto; letter-spacing:-.01em;}
+.bar__track{height:.62rem; background:#e6e5f6; border-radius:99px; overflow:hidden;}
+.bar__fill{display:block; height:100%; width:0; background:var(--purple); border-radius:99px;
+  transition:width 1s cubic-bezier(.2,.7,.2,1);}
+.bar--rating .bar__val small{color:var(--muted); font-family:var(--fbody); font-size:.78rem; margin-left:.4em;}
+
+/* ---------- Донат-диаграммы (доля от целого) ---------- */
+.donut-fig{display:flex; align-items:center; gap:clamp(24px,3vw,52px); flex-wrap:wrap;}
+.donut{position:relative; width:clamp(150px,15vw,190px); aspect-ratio:1; border-radius:50%; flex:0 0 auto;}
+.donut::after{content:""; position:absolute; inset:27%; background:var(--grey); border-radius:50%;}
+.donut__legend{list-style:none; margin:0; padding:0; display:grid; gap:.75rem; min-width:12rem;}
+.donut__legend li{display:grid; grid-template-columns:.85rem 1fr auto; gap:.75rem; align-items:baseline; line-height:1.3;}
+.donut__legend .d{width:.85rem; height:.85rem; border-radius:3px; position:relative; top:.18em;}
+.donut__legend b{font-family:var(--fbook); font-weight:400; color:var(--coral); letter-spacing:-.01em;}
+
+/* ---------- Колонки (распределение / гистограмма) ---------- */
+.cols{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:clamp(.5rem,1.4vw,1.1rem);
+  align-items:end; height:clamp(170px,17vw,215px); margin-top:2rem;}
+.col{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%;}
+.col__bar{width:100%; max-width:4rem; flex:1; display:flex; align-items:flex-end;}
+.col__fill{position:relative; width:100%; height:0; background:var(--purple); border-radius:5px 5px 0 0;
+  transition:height 1s cubic-bezier(.2,.7,.2,1);}
+.col__val{position:absolute; left:50%; top:-1.5em; transform:translateX(-50%); white-space:nowrap;
+  font-family:var(--fbook); color:var(--coral); font-size:.9rem; letter-spacing:-.01em;}
+.col__label{margin-top:.7rem; font-size:.78rem; line-height:1.2; text-align:center; color:var(--ink);}
+
+/* ---------- Сегментная шкала (спектр) ---------- */
+.segbar{display:flex; width:100%; height:2.6rem; border-radius:5px; overflow:hidden; margin-top:1rem;}
+.segbar__seg{display:flex; align-items:center; justify-content:center; font-family:var(--fbook);
+  font-size:.85rem; color:var(--ink); letter-spacing:-.01em; min-width:0;}
+.segbar__key{list-style:none; margin:1rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem 1.4rem;}
+.segbar__key li{display:flex; align-items:center; gap:.5rem; font-size:.9rem; color:var(--muted);}
+.segbar__key .d{width:.8rem; height:.8rem; border-radius:3px; flex:0 0 auto;}
+
+/* ---------- Lollipop (оценки по шкале 1–5) ---------- */
+.lolli{list-style:none; margin:0; padding:0; display:grid; gap:1.15rem;}
+.lolli li{display:grid; gap:.4rem;}
+.lolli__top{display:flex; justify-content:space-between; gap:1rem; align-items:baseline;}
+.lolli__val{font-family:var(--fbook); color:var(--coral); font-size:1.02rem; letter-spacing:-.01em; flex:0 0 auto;}
+.lolli__val small{color:var(--muted); font-family:var(--fbody); font-size:.78rem; margin-left:.4em;}
+.lolli__track{position:relative; height:1rem;}
+.lolli__track::before{content:""; position:absolute; left:0; right:0; top:50%; height:2px; background:#e6e5f6; border-radius:2px; transform:translateY(-50%);}
+.lolli__stem{position:absolute; left:0; top:50%; transform:translateY(-50%); height:3px; width:0; background:var(--purple);
+  border-radius:3px; transition:width 1s cubic-bezier(.2,.7,.2,1);}
+.lolli__dot{position:absolute; top:50%; left:0; width:.95rem; height:.95rem; border-radius:50%; background:var(--purple);
+  border:2px solid var(--grey); transform:translate(-50%,-50%); transition:left 1s cubic-bezier(.2,.7,.2,1);}
+@media (max-width:560px){ .col__label{font-size:.68rem;} .donut__legend{min-width:0;} }
+
+/* ---------- Средний портрет (врезка-вывод) ---------- */
+.portrait{background:var(--white); border-radius:var(--radius); padding:clamp(28px,3vw,48px);}
+.portrait .lead{max-width:60ch; color:var(--green);}
+
+/* ---------- Профиль-сетка (лейбл → значение) ---------- */
+.profile{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(36px,4vw,72px); margin-top:1.6rem;}
+.profile__row{display:grid; grid-template-columns:minmax(7rem,9.5rem) 1fr; gap:1rem; align-items:baseline;
+  padding:.9rem 0; border-top:1px solid #e6e6e6;}
+.profile__k{color:var(--muted); font-size:.88rem; line-height:1.3;}
+.profile__v{line-height:1.35;}
+.profile__v b{font-family:var(--fbook); font-weight:400; color:var(--coral); letter-spacing:-.01em;}
+@media (max-width:767px){ .profile{grid-template-columns:1fr; gap:0;} }
+
+/* ---------- Врезки-цитаты (в кавычках-ёлочках) ---------- */
+.quotes{display:grid; gap:1rem; margin-top:1.4rem;}
+.quote{max-width:56ch;}
+.quote p{margin:0; font-style:italic;}
+.quote p::before{content:"«"; color:var(--coral); font-style:normal;}
+.quote p::after{content:"»"; color:var(--coral); font-style:normal;}
+
+/* ---------- Нумерованный список ссылок (01 · Ссылка) ---------- */
+.reflist{list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:1.1rem;}
+.reflist li{display:grid; grid-template-columns:2.2rem 1fr; gap:.8rem; align-items:baseline;}
+.reflist .n{color:var(--coral); font-family:var(--fbook); font-variant-numeric:tabular-nums;}
+.reflist a{color:var(--ink); text-decoration:underline; text-underline-offset:3px;}
+.reflist a:hover{color:var(--coral);}
+.reflist--2col{grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3rem;}
+@media (max-width:760px){ .reflist--2col{grid-template-columns:1fr;} }
+
+/* ---------- Блок скачивания (лавандовая врезка) ---------- */
+.download{background:var(--lavender); border-radius:var(--radius); padding:clamp(28px,3.2vw,52px); margin-block:var(--sec);}
+.download__grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,3.5vw,56px); align-items:center;}
+.download__title{margin-bottom:.8rem; max-width:16ch;}
+.download__perks{list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:.6rem;}
+.download__perks li{display:grid; grid-template-columns:1.3rem 1fr; gap:.6rem; line-height:1.35;}
+.download__perks li::before{content:"→"; color:var(--coral); font-family:var(--fmedium);}
+.dform{display:grid; gap:.7rem;}
+.dform input{background:var(--white); border:1px solid #cfd0e6; border-radius:var(--radius);
+  padding:.85rem 1rem; font-family:var(--fbody); font-size:1rem; color:var(--ink);}
+.dform input:focus{outline:none; border-color:var(--ink);}
+.dform input::placeholder{color:var(--muted);}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:.6rem; cursor:pointer;
+  background:var(--ink); color:#fff; border:1px solid var(--ink); border-radius:var(--radius);
+  padding:.95rem 1.4rem; font-family:var(--fmedium); font-size:1rem; transition:opacity .2s; text-decoration:none;}
+.btn:hover{opacity:.85;}
+.btn__arrow{width:1rem; height:1rem;}
+.dform .consent{color:#5b6470; font-size:.78rem; line-height:1.45; margin:.2rem 0 0;}
+.dform .consent a{text-decoration:underline; text-underline-offset:2px;}
+.dform.is-done{align-content:center; text-align:center; min-height:8rem;}
+
+/* ---------- Хвост: CTA-продукты + материалы ---------- */
+.cta-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;}
+.cta-card{background:var(--white); border:1px solid #e4e4e4; border-radius:var(--radius);
+  padding:clamp(22px,2vw,30px); display:flex; flex-direction:column; gap:.5rem; text-decoration:none; transition:border-color .2s;}
+.cta-card:hover{border-color:var(--ink);}
+.cta-card h3{font-size:1.25rem;}
+.cta-card p{margin:0; color:var(--muted); font-size:.95rem;}
+.cta-card .go{margin-top:auto; color:var(--coral); font-family:var(--fmedium); font-size:.9rem;}
+.tags{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem;}
+.tag{background:var(--white); border:1px solid #e0e0e0; border-radius:99px; padding:.5rem .9rem; font-size:.9rem;}
+.tag--new{border-color:var(--purple); background:#f4f3ff;}
+
+/* ---------- Футер ---------- */
+.footer{background:var(--ink); color:#fff; padding-block:var(--sec); margin-top:var(--sec);}
+.footer__grid{display:grid; grid-template-columns:1.4fr 1fr 1.2fr; gap:clamp(28px,3vw,48px); align-items:start;}
+.footer__logo{width:9rem; color:#fff; margin-bottom:1.2rem;}
+.footer__grid a{color:var(--grey); text-decoration:none; display:block; margin-bottom:.5rem; font-size:.95rem;}
+.footer__grid a:hover{color:#fff;}
+.footer h4{font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 1rem; font-family:var(--fmedium);}
+.footer__sub{display:flex; gap:.5rem; margin-top:.8rem;}
+.footer__sub input{flex:1; background:transparent; border:1px solid rgba(255,255,255,.3); border-radius:var(--radius);
+  padding:.7rem .9rem; color:#fff; font-family:var(--fbody);}
+.footer__sub input::placeholder{color:rgba(255,255,255,.5);}
+.footer__sub button{background:#fff; color:var(--ink); border:0; border-radius:var(--radius); padding:0 1rem; cursor:pointer; font-family:var(--fbook);}
+.footer__bottom{border-top:1px solid rgba(255,255,255,.14); margin-top:var(--sec); padding-top:1.2rem;
+  display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; color:var(--muted); font-size:.85rem;}
+
+/* ---------- Адаптив ---------- */
+@media (max-width:991px){
+  .hero__grid,.grid2,.grid2--textleft,.download__grid,.footer__grid{grid-template-columns:1fr;}
+  .hero__visual{min-height:240px; order:-1;}
+  .cta-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:767px){
+  :root{--wrap:90vw;}
+  .stats li{grid-template-columns:4.6rem 1fr;}
+}
+@media (max-width:479px){ .cta-grid{grid-template-columns:1fr;} .footer__bottom{flex-direction:column;} }
+@media (prefers-reduced-motion:reduce){ .bar__fill,.col__fill,.lolli__stem,.lolli__dot{transition:none;} html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<!-- Плавающее «Оглавление» -->
+<nav class="toc" id="toc" aria-label="Оглавление">
+  <button class="toc__btn" id="tocBtn" aria-expanded="false">Оглавление</button>
+  <ul class="toc__list" id="tocList"></ul>
+</nav>
+
+<div class="wrap topbar">
+  <a class="back" href="#" onclick="history.length>1?history.back():null;return false;">← Назад</a>
+</div>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero wrap">
+  <div class="hero__grid">
+    <div class="hero__card">
+      <span class="hero__eyebrow">Исследование · декабрь 2025</span>
+      <h1 class="hero__title">Современные руководители — кто&nbsp;они?</h1>
+      <p class="lead" style="color:var(--ink)">Кто сегодня управляет командами в России: компетенции, мотивация, доход, стресс и место AI в работе руководителя.</p>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <svg viewBox="0 0 80 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M52.5561 25.8372C52.9824 25.5658 53.4039 25.2898 53.816 24.9857L62.4361 18.6601V30.1229C62.9333 30.1697 63.431 30.1977 63.9374 30.1977C64.4921 30.1977 65.0412 30.1697 65.5812 30.1135V18.618C69.0147 21.1398 72.4488 23.6569 75.8829 26.1788C76.2331 25.7904 76.6029 25.3413 76.9672 24.8359C77.261 24.4242 77.5212 24.0265 77.7441 23.6522C74.7698 21.4673 71.7906 19.287 68.8163 17.102H79.8992C79.9512 16.5874 79.9794 16.0681 79.9794 15.5394C79.9794 15.0107 79.9512 14.4914 79.8992 13.9767H68.8163L77.73 7.43586C77.46 6.98671 77.138 6.50013 76.7639 5.99951C76.4608 5.59713 76.1572 5.23687 75.8688 4.91404L65.5861 12.4608V0.983936C65.0461 0.927791 64.4963 0.899719 63.9423 0.899719C63.4353 0.899719 62.9333 0.927791 62.441 0.974578V12.4233L53.8208 6.09775C53.4086 5.79364 52.9871 5.51759 52.5609 5.24623C49.3496 3.21568 46.4367 2.45772 45.4279 2.21444C44.0828 1.89161 42.2308 1.57813 40 1.58281C40 2.62616 40 3.67419 40 4.71754C43.5002 4.70818 47.0051 5.61117 50.15 7.44523C50.4058 7.59492 50.6616 7.74933 50.9126 7.91311C51.2631 8.13768 51.6136 8.36225 51.9499 8.61492L59.2628 13.9814H47.9808H47.9003V17.1068H47.9808H59.2628L51.9499 22.4732C51.6088 22.7212 51.2583 22.9505 50.9126 23.175C50.6616 23.3341 50.4058 23.4931 50.15 23.6429C47.0051 25.4769 43.5002 26.3799 40 26.3706V29.5194C40.0237 29.5194 40.0474 29.524 40.071 29.524C44.4001 29.5146 48.7339 28.2841 52.5561 25.8372Z" fill="currentColor"></path>
+        <path d="M27.4236 25.8372C26.9973 25.5658 26.5758 25.2898 26.1637 24.9857L17.5435 18.6601V30.1276C17.0462 30.1743 16.5489 30.2024 16.0421 30.2024C15.488 30.2024 14.9385 30.1743 14.3986 30.1182V18.618C10.9647 21.1398 7.53086 23.6569 4.09696 26.1788C3.74647 25.7904 3.37703 25.3413 3.01233 24.8359C2.71867 24.4242 2.45817 24.0265 2.23557 23.6522C5.21001 21.4673 8.1892 19.287 11.1636 17.102H0.0805181C0.0284182 16.592 0 16.0727 0 15.5441C0 15.0153 0.0284182 14.496 0.0805181 13.9814H11.1636L2.24977 7.43586C2.51975 6.98671 2.84182 6.50012 3.21599 5.9995C3.51912 5.59713 3.82225 5.23687 4.11117 4.91404L14.3938 12.4608V0.983936C14.9385 0.927791 15.488 0.899719 16.0421 0.899719C16.5489 0.899719 17.051 0.927791 17.5435 0.974578V12.4233L26.1637 6.09775C26.5758 5.79364 26.9973 5.5176 27.4236 5.24623C30.6348 3.21568 33.5477 2.45772 34.5566 2.21444C35.9017 1.89161 37.7536 1.57813 39.9844 1.58281C39.9844 2.62616 39.9844 3.67419 39.9844 4.71754C36.489 4.71286 32.9841 5.61117 29.8391 7.44523C29.5834 7.59492 29.3276 7.74933 29.0765 7.91311C28.7261 8.13768 28.3756 8.36225 28.0393 8.61492L20.7216 13.9814H32.0036H32.0841V17.1068H32.0036H20.7216L28.0346 22.4732C28.3756 22.7212 28.7261 22.9505 29.0718 23.175C29.3229 23.3341 29.5786 23.4932 29.8344 23.6429C32.9794 25.4769 36.4843 26.3799 39.9844 26.3706V29.5193C39.9607 29.5193 39.937 29.524 39.9134 29.524C35.5796 29.5146 31.2459 28.2842 27.4236 25.8372Z" fill="currentColor"></path>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ БЛОК СКАЧИВАНИЯ (скрыт — пока не нужен) ============================ -->
+<section class="wrap" style="display:none">
+  <div class="download">
+    <div class="download__grid">
+      <div>
+        <h2 class="download__title">Скачать исследование целиком</h2>
+        <p>PDF со всеми 62 вопросами, графиками и срезами по уровням управления — на почту сразу после отправки формы.</p>
+        <ul class="download__perks">
+          <li>Скидка <strong>10%</strong> на интенсив TYPICAL для участников</li>
+          <li>Серия писем «как поддержать себя и команду перед busy&nbsp;season»</li>
+        </ul>
+      </div>
+      <form class="dform" id="dform">
+        <input type="text" name="name" placeholder="Имя" required>
+        <input type="email" name="email" placeholder="E-mail" required>
+        <button class="btn" type="submit">
+          Скачать исследование
+          <svg class="btn__arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h9M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="consent">Нажимая кнопку, вы принимаете <a href="#">публичную оферту</a> и даёте согласие на <a href="#">обработку персональных данных</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- 1. Цели -->
+<section class="section wrap" id="s1">
+  <div class="grid2 grid2--textleft">
+    <div class="section__head"><span class="section__num">01</span><h2>Цели исследования</h2></div>
+    <div class="prose">
+      <p class="lead lead--green">Каждые несколько лет мы сверяем, каким стал современный руководитель в России.</p>
+      <p><a href="https://www.typical.company/knowledgebase/rukovoditeli-kakie-oni" target="_blank" rel="noopener">Первое исследование</a> мы провели в 2022 году. С тех пор изменилось почти всё: экономика, состав команд, скорость решений и контур ответственности управленца.</p>
+      <p>Поэтому в 2025 году мы вернулись к вопросу: понять, каким руководитель стал в новой реальности, чего от него ждут теперь и что помогает выдерживать роль.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Метод -->
+<section class="section wrap" id="s2">
+  <div class="grid2 grid2--textleft">
+    <div class="section__head"><span class="section__num">02</span><h2>Метод исследования</h2></div>
+    <div class="prose">
+      <p>Мы провели онлайн-опрос: от профессионального пути и компетенций до стресса, работы с AI и дохода. Участвовать предлагали всем, у кого в команде больше одного человека.</p>
+      <p>Анкету заполнило около <strong class="coral">200 руководителей разного уровня и из разных компаний</strong>. Опрос расходился через каналы TYPICAL, а клиенты помогли донести его до других чатов и сообществ.</p>
+      <p>Ответы собирали два месяца, осенью 2025 года.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Репрезентативность -->
+<section class="section wrap" id="s3">
+  <div class="grid2 grid2--textleft">
+    <div class="section__head"><span class="section__num">03</span><h2>Репрезентативность выборки</h2></div>
+    <div class="prose">
+      <p>Наша выборка случайная: руководители проходили опрос добровольно, узнавая о нем из телеграма или от других людей. Стоит отметить: так как основная часть респондентов — подписчики <a href="https://t.me/typicalcompany" target="_blank" rel="noopener">телеграм-канала TYPICAL</a>, а мы работаем с цифровыми продуктами, возможно смещение результатов в сторону диджитал-профессий.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Характеристики респондентов -->
+<section class="section wrap" id="s4">
+  <div class="section__head"><span class="section__num">04</span><h2>Характеристики респондентов</h2></div>
+  <p class="lead" style="color:var(--ink); max-width:44ch; margin-bottom:clamp(28px,3vw,48px)">Кто эти руководители — сначала базовый профиль, затем масштаб ответственности, который мы измерили впервые в 2025.</p>
+
+  <div class="grouphead">
+    <span class="grouphead__eyebrow">Часть 1 · Кто ответил</span>
+    <h3>Базовый профиль</h3>
+    <p>Пол, возраст, тип и размер компании, индустрия и опыт на текущей позиции.</p>
+  </div>
+
+  <div class="grid2" style="margin-bottom:var(--sec)">
+    <div>
+      <h3 style="margin-bottom:1.6rem">4.1 Пол</h3>
+      <div class="donut-fig">
+        <div class="donut" style="background:conic-gradient(#A9A2FF 0 69.6%,#C7C9E2 0 100%)"></div>
+        <ul class="donut__legend">
+          <li><span class="d" style="background:#A9A2FF"></span><span>Женский</span><b>69,6%</b></li>
+          <li><span class="d" style="background:#C7C9E2"></span><span>Мужской</span><b>30,4%</b></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.2 Возраст</h3>
+      <div class="cols">
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="44.7"><span class="col__val">13,6%</span></span></span><span class="col__label">25–29</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="100"><span class="col__val">30,4%</span></span></span><span class="col__label">30–34</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="96.4"><span class="col__val">29,3%</span></span></span><span class="col__label">35–39</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="61.8"><span class="col__val">18,8%</span></span></span><span class="col__label">40–44</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:var(--sec)">
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.3 Тип компании</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Российская</span><span class="bar__val">71,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="71.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Международная с рос. корнями</span><span class="bar__val">18,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="18.3"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Международная</span><span class="bar__val">8,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="8.9"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.4 Размер компании</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">&lt;20</span><span class="bar__val">6,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="6.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">20–49</span><span class="bar__val">12,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="12"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">50–99</span><span class="bar__val">9,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="9.4"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">100–499</span><span class="bar__val">22,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="22"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">500–999</span><span class="bar__val">7,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="7.3"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">1000–5000</span><span class="bar__val">18,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="18.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">5000+</span><span class="bar__val">23,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="23.6"></span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:var(--sec)">
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.5 Индустрии (топ)</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Финансы</span><span class="bar__val">15,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="15.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">SaaS</span><span class="bar__val">9,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="9.4"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Образование</span><span class="bar__val">8,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="8.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Ритейл</span><span class="bar__val">7,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="7.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Медиа/реклама</span><span class="bar__val">7,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="7.3"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">FMCG</span><span class="bar__val">6,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="6.8"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.6 Стаж на текущей позиции</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">&lt;1 года</span><span class="bar__val">16,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="16.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">1–3 года</span><span class="bar__val">46,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="46.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">3–5 лет</span><span class="bar__val">22,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="22"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">5–10 лет</span><span class="bar__val">11,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="11"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">&gt;10 лет</span><span class="bar__val">4,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="4.2"></span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grouphead">
+    <span class="grouphead__eyebrow">Часть 2 · Новое в 2025</span>
+    <h3>Масштаб ответственности</h3>
+    <p>Иерархия и зона ответственности — эти срезы мы добавили впервые в этой волне.</p>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.7 Стаж руководителем</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">&lt;1 года</span><span class="bar__val">1,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="1.6"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">1–3 года</span><span class="bar__val">20,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="20.4"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">3–5 лет</span><span class="bar__val">27,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="27.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">5–10 лет</span><span class="bar__val">27,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="27.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">&gt;10 лет</span><span class="bar__val">22,5%</span></div><span class="bar__track"><span class="bar__fill" data-w="22.5"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.9 Прямое подчинение</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">&lt;5 чел</span><span class="bar__val">29,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="29.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">5–10 чел</span><span class="bar__val">50,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="50.3"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">11–20 чел</span><span class="bar__val">15,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="15.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">&gt;20 чел</span><span class="bar__val">4,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="4.2"></span></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:var(--sec)">
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.8 Размер зоны ответственности</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">&lt;10 чел</span><span class="bar__val">34,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="34"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">10–49 чел</span><span class="bar__val">46,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="46.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">50–199 чел</span><span class="bar__val">13,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="13.6"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">200–499 чел</span><span class="bar__val">5,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="5.2"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">500+ чел</span><span class="bar__val">1,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="1"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">4.10 Уровни управления ниже</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">0 (линейный рук.)</span><span class="bar__val">29,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="29.3"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">1 уровень (управляют тимлиды)</span><span class="bar__val">49,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="49.2"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">2 уровня</span><span class="bar__val">11,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="11"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">3 уровня</span><span class="bar__val">5,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="5.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">&gt;3 уровней</span><span class="bar__val">4,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="4.7"></span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Средний портрет -->
+<section class="section wrap" id="s5">
+  <div class="section__head"><span class="section__num">05</span><h2>Средний портрет руководителя</h2></div>
+  <div class="portrait">
+    <p class="lead">Если усреднить все ответы, получится один человек:</p>
+    <div class="profile">
+      <div class="profile__row"><span class="profile__k">Кто</span><span class="profile__v">Женщина, <b>35 лет</b></span></div>
+      <div class="profile__row"><span class="profile__k">Стаж руководителем</span><span class="profile__v"><b>5–10 лет</b></span></div>
+      <div class="profile__row"><span class="profile__k">Сфера</span><span class="profile__v">Финтех или цифровой продукт</span></div>
+      <div class="profile__row"><span class="profile__k">В подчинении</span><span class="profile__v"><b>5–10 человек</b>, под ней ещё один уровень управления</span></div>
+      <div class="profile__row"><span class="profile__k">Компания</span><span class="profile__v">Крупная российская, <b>1000+</b> сотрудников</span></div>
+      <div class="profile__row"><span class="profile__k">Доход</span><span class="profile__v"><b>201–350 тыс ₽</b> в месяц</span></div>
+      <div class="profile__row"><span class="profile__k">Образование</span><span class="profile__v">Специалитет, лишь частично профильный роли</span></div>
+      <div class="profile__row"><span class="profile__k">Что драйвит</span><span class="profile__v">Интересные задачи и влияние на масштаб</span></div>
+      <div class="profile__row"><span class="profile__k">Путь в роль</span><span class="profile__v">Выросла из специалиста</span></div>
+      <div class="profile__row"><span class="profile__k">Ценит выше всего</span><span class="profile__v">Управление людьми и самостоятельность</span></div>
+      <div class="profile__row"><span class="profile__k">Стресс</span><span class="profile__v">Высокий, <b>4 из 5</b></span></div>
+      <div class="profile__row"><span class="profile__k">AI в работе</span><span class="profile__v">Регулярно, ради экономии времени</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Образование -->
+<section class="section wrap" id="s6">
+  <div class="grid2 grid2--textleft">
+    <div class="section__head"><span class="section__num">06</span><h2>Уровень образования <span class="delta">изменение с 2022</span></h2></div>
+    <div>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Специалист</span><span class="bar__val">36,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="36.6"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Магистр</span><span class="bar__val">24,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="24.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Бакалавр</span><span class="bar__val">20,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="20.4"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Неоконченное высшее</span><span class="bar__val">5,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="5.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">MBA / аспирант / к.н.</span><span class="bar__val">8,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="8.9"></span></span></li>
+      </ul>
+      <p class="takeaway">Доля магистров снизилась (35,4% → 24,1%): формальная «остепенённость» ниже, чем в 2022, а специалитет вышел на 1-е место.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Соответствие роли -->
+<section class="section wrap" id="s7">
+  <div class="grid2 grid2--textleft">
+    <div class="section__head"><span class="section__num">07</span><h2>Соответствие образования роли</h2></div>
+    <div>
+      <div class="donut-fig">
+        <div class="donut" style="background:conic-gradient(#A9A2FF 0 46.6%,#C7C9E2 46.6% 78%,#E1E2F2 78% 100%)"></div>
+        <ul class="donut__legend">
+          <li><span class="d" style="background:#A9A2FF"></span><span>Частично профильное</span><b>46,6%</b></li>
+          <li><span class="d" style="background:#C7C9E2"></span><span>Непрофильное</span><b>31,4%</b></li>
+          <li><span class="d" style="background:#E1E2F2"></span><span>Полностью профильное</span><b>22,0%</b></li>
+        </ul>
+      </div>
+      <p class="takeaway">У <strong>78%</strong> образование не совпадает полностью с ролью — управлению учатся не в вузе.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Путь -->
+<section class="section wrap" id="s8">
+  <div class="grid2 grid2--textleft">
+    <div class="section__head"><span class="section__num">08</span><h2>Путь в руководители</h2></div>
+    <div class="prose">
+      <p>Большинство выросли из специалистов и продуктовых/линейных ролей. Текущие должности (свободный ввод, категоризация):</p>
+      <ul class="bars" style="margin-top:1rem">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Директор / C-level</span><span class="bar__val">~33%</span></div><span class="bar__track"><span class="bar__fill" data-w="33"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Руководитель / Manager / Lead</span><span class="bar__val">~26%</span></div><span class="bar__track"><span class="bar__fill" data-w="26"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Руководитель отдела/направления</span><span class="bar__val">~14%</span></div><span class="bar__track"><span class="bar__fill" data-w="14"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Head of</span><span class="bar__val">~8%</span></div><span class="bar__track"><span class="bar__fill" data-w="8"></span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Доход -->
+<section class="section wrap" id="s9">
+  <div class="grid2 grid2--textleft">
+    <div class="section__head"><span class="section__num">09</span><h2>Уровень дохода <span class="delta">изменение с 2022</span></h2></div>
+    <div>
+      <p class="bars__cap">Распределение дохода, тыс ₽ в месяц</p>
+      <div class="cols">
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="8.2"><span class="col__val">2,1%</span></span></span><span class="col__label">до 100</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="69.3"><span class="col__val">17,8%</span></span></span><span class="col__label">101–200</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="100"><span class="col__val">25,7%</span></span></span><span class="col__label">201–350</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="77.4"><span class="col__val">19,9%</span></span></span><span class="col__label">351–500</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="65.4"><span class="col__val">16,8%</span></span></span><span class="col__label">501–700</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="38.5"><span class="col__val">9,9%</span></span></span><span class="col__label">701–1000</span></div>
+        <div class="col"><span class="col__bar"><span class="col__fill" data-h="20.2"><span class="col__val">5,2%</span></span></span><span class="col__label">1000+</span></div>
+      </div>
+      <p class="takeaway" style="margin-top:2rem">Модальный диапазон совпал с 2022 (201–350 тыс), но «правый хвост» выше — больше людей в 500 тыс+.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Hard-компетенции -->
+<section class="section wrap" id="s10">
+  <div class="section__head"><span class="section__num">10</span><h2>Hard-компетенции</h2></div>
+  <p class="bars__cap">Рейтинг важности, средний балл 1–5</p>
+  <ul class="lolli">
+    <li><div class="lolli__top"><span class="lolli__label">Управление человеческими ресурсами</span><span class="lolli__val">4,66 <small>4–5: 91%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="93.2"></span><span class="lolli__dot" data-w="93.2"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Структурный подход и системное мышление</span><span class="lolli__val">4,49 <small>86%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="89.8"></span><span class="lolli__dot" data-w="89.8"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Работа со стратегией</span><span class="lolli__val">4,23 <small>79%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="84.6"></span><span class="lolli__dot" data-w="84.6"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Проектирование бизнес-процессов</span><span class="lolli__val">4,14 <small>75%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="82.8"></span><span class="lolli__dot" data-w="82.8"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Работа с рисками</span><span class="lolli__val">4,10 <small>74%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="82"></span><span class="lolli__dot" data-w="82"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Тренды и инструменты отрасли</span><span class="lolli__val">3,92 <small>68%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="78.4"></span><span class="lolli__dot" data-w="78.4"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Продумывание продукта</span><span class="lolli__val">3,79 <small>62%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="75.8"></span><span class="lolli__dot" data-w="75.8"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Управление финресурсами</span><span class="lolli__val">3,75 <small>61%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="75"></span><span class="lolli__dot" data-w="75"></span></span></li>
+  </ul>
+  <p class="takeaway">Управление людьми — безусловный №1, как и в 2022. Финансы и продукт — на дне списка важности.</p>
+</section>
+
+<!-- 11. Soft-компетенции -->
+<section class="section wrap" id="s11">
+  <div class="section__head"><span class="section__num">11</span><h2>Soft-компетенции</h2></div>
+  <p class="bars__cap">Рейтинг важности, средний балл 1–5</p>
+  <ul class="lolli">
+    <li><div class="lolli__top"><span class="lolli__label">Самостоятельность и ответственность</span><span class="lolli__val">4,59 <small>87%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="91.8"></span><span class="lolli__dot" data-w="91.8"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Коммуникация</span><span class="lolli__val">4,50 <small>84%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="90"></span><span class="lolli__dot" data-w="90"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Стрессоустойчивость</span><span class="lolli__val">4,46 <small>85%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="89.2"></span><span class="lolli__dot" data-w="89.2"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Критическое мышление</span><span class="lolli__val">4,43 <small>85%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="88.6"></span><span class="lolli__dot" data-w="88.6"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Лидерство</span><span class="lolli__val">4,39 <small>82%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="87.8"></span><span class="lolli__dot" data-w="87.8"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Управление изменениями</span><span class="lolli__val">4,33 <small>81%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="86.6"></span><span class="lolli__dot" data-w="86.6"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Эмоциональный интеллект</span><span class="lolli__val">4,32 <small>79%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="86.4"></span><span class="lolli__dot" data-w="86.4"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Проактивность</span><span class="lolli__val">4,27 <small>80%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="85.4"></span><span class="lolli__dot" data-w="85.4"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Работа со стейкхолдерами</span><span class="lolli__val">4,25 <small>77%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="85"></span><span class="lolli__dot" data-w="85"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Гибкость с разными командами</span><span class="lolli__val">4,20 <small>74%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="84"></span><span class="lolli__dot" data-w="84"></span></span></li>
+    <li><div class="lolli__top"><span class="lolli__label">Цифровая грамотность</span><span class="lolli__val">3,83 <small>63%</small></span></div><span class="lolli__track"><span class="lolli__stem" data-w="76.6"></span><span class="lolli__dot" data-w="76.6"></span></span></li>
+  </ul>
+  <p class="takeaway">Софт-навыки массово оцениваются на 4,2–4,6 — «гигиенический минимум». Цифровую грамотность признают важной реже всего, но именно её чаще всего хотят прокачать.</p>
+</section>
+
+<!-- 12. Что хотят улучшить -->
+<section class="section wrap" id="s12">
+  <div class="section__head"><span class="section__num">12</span><h2>Что хотят улучшить в этом году</h2></div>
+  <p class="bars__cap">Выбор до 3 вариантов</p>
+  <ul class="bars">
+    <li class="bar"><div class="bar__top"><span class="bar__label">Цифровая грамотность / AI</span><span class="bar__val">36,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="36.6"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Работа со стратегией</span><span class="bar__val">32,5%</span></div><span class="bar__track"><span class="bar__fill" data-w="32.5"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Продумывание продукта</span><span class="bar__val">21,5%</span></div><span class="bar__track"><span class="bar__fill" data-w="21.5"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Проектирование процессов</span><span class="bar__val">20,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="20.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Лидерство</span><span class="bar__val">20,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="20.4"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Управление финресурсами</span><span class="bar__val">19,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="19.4"></span></span></li>
+  </ul>
+  <p class="takeaway">Парадокс: цифровую грамотность считают наименее важной из soft-навыков — но именно её <strong>№1 хотят развивать</strong>. Давление AI-повестки.</p>
+</section>
+
+<!-- 13. Обучение и развитие -->
+<section class="section wrap" id="s13">
+  <div class="section__head"><span class="section__num">13</span><h2>Обучение и развитие</h2></div>
+  <p class="bars__cap">Инструменты развития, мультивыбор</p>
+  <ul class="bars">
+    <li class="bar"><div class="bar__top"><span class="bar__label">Личный опыт</span><span class="bar__val">79,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="79.6"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Профильные блоги и TG-каналы</span><span class="bar__val">62,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="62.3"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Книги / подкасты</span><span class="bar__val">55,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="55"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Курсы и образовательные программы <span class="delta">изменение с 2022</span></span><span class="bar__val">50,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="50.8"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Наставники / менторы / коучинг</span><span class="bar__val">42,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="42.4"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Профессиональные сообщества / клубы</span><span class="bar__val">27,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="27.7"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Конференции / митапы</span><span class="bar__val">20,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="20.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Внутреннее обучение компании</span><span class="bar__val">16,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="16.2"></span></span></li>
+  </ul>
+  <p class="takeaway">Опыт и самообучение по-прежнему база, но формальные форматы (курсы, менторство) стали значимо весомее.</p>
+</section>
+
+<!-- 14. Курсы/конференции -->
+<section class="section wrap" id="s14">
+  <div class="section__head"><span class="section__num">14</span><h2>Курсы, программы и конференции</h2></div>
+  <p style="max-width:60ch">Что руководители называли, отвечая, какое обучение за последний год реально помогло вырасти.</p>
+  <ol class="reflist reflist--2col" style="margin-top:1.2rem">
+        <li><span class="n">01</span><span><a href="https://www.typical.company/" target="_blank" rel="noopener">Интенсив для руководителей TYPICAL</a> — самый частый ответ; многие пересматривают курс не первый год.</span></li>
+        <li><span class="n">02</span><span><a href="https://t.me/avdeyinfo" target="_blank" rel="noopener">Академика — школа менеджмента (Ксения Авдей)</a> — курсы, менторинг и командный коучинг.</span></li>
+        <li><span class="n">03</span><span><a href="https://t.me/gopractice" target="_blank" rel="noopener">GoPractice</a> — симулятор управления продуктом на данных, масштабирование продукта.</span></li>
+        <li><span class="n">04</span><span><a href="https://t.me/productsense" target="_blank" rel="noopener">ProductSense</a> — конференция и программы по продукту и управлению.</span></li>
+        <li><span class="n">05</span><span><a href="https://t.me/sslpractice" target="_blank" rel="noopener">Soft Skills Lab</a> — переговоры и коммуникация.</span></li>
+        <li><span class="n">06</span><span><a href="https://www.skolkovo.ru/" target="_blank" rel="noopener">МШУ Сколково</a> — MBA, Стартап-академия, программы для операционных директоров.</span></li>
+        <li><span class="n">07</span><span><a href="https://stratoplan.ru/" target="_blank" rel="noopener">Стратоплан</a> — школа менеджеров, стратегия и лидерство.</span></li>
+        <li><span class="n">08</span><span><a href="https://bureau.ru/" target="_blank" rel="noopener">Бюро Горбунова</a> — ступени по редактуре и дизайн-менеджменту.</span></li>
+        <li><span class="n">09</span><span><a href="https://epicgrowth.io/" target="_blank" rel="noopener">Epic Growth</a> — продуктовые интенсивы и ревью.</span></li>
+        <li><span class="n">10</span><span><a href="https://t.me/Katerinalengold" target="_blank" rel="noopener">«Нейроинтеграция» Екатерины Ленгольд</a> — управление энергией и фокусом руководителя.</span></li>
+  </ol>
+  <p class="note" style="margin-top:1rem">Отдельно частой темой стал коучинг (ICF, Институт коучинга СПб, Эриксон) и точечные AI-курсы.</p>
+</section>
+
+<!-- 15. Источники -->
+<section class="section wrap" id="s15">
+  <div class="section__head"><span class="section__num">15</span><h2>Источники, которым доверяют</h2></div>
+  <p style="max-width:60ch">Что руководители советуют читать и слушать про профессиональное развитие — блоги, Telegram-каналы, YouTube и подкасты.</p>
+  <ol class="reflist reflist--2col" style="margin-top:1.2rem">
+        <li><span class="n">01</span><span>Ольга Соколова — <a href="https://www.youtube.com/@kolosook" target="_blank" rel="noopener">«Колосок» (YouTube)</a> и <a href="https://t.me/naiznankuo" target="_blank" rel="noopener">«Соколова наизнанку» (Telegram)</a>. Самый цитируемый автор про менеджмент.</span></li>
+        <li><span class="n">02</span><span><a href="https://t.me/avdeyinfo" target="_blank" rel="noopener">Академика / Ксения Авдей (Telegram)</a> — менеджмент и менторинг.</span></li>
+        <li><span class="n">03</span><span><a href="https://t.me/valerierozov" target="_blank" rel="noopener">Валерия Розова (Telegram)</a> — про управленческий путь и роль руководителя.</span></li>
+        <li><span class="n">04</span><span><a href="https://www.typical.company/" target="_blank" rel="noopener">TYPICAL</a> — блог и база знаний про управление.</span></li>
+        <li><span class="n">05</span><span><a href="https://t.me/chuzhimi_rukami" target="_blank" rel="noopener">«Чужими руками» (Telegram)</a> — про управление людьми и делегирование.</span></li>
+        <li><span class="n">06</span><span><a href="https://t.me/productsense" target="_blank" rel="noopener">ProductSense и подкаст make sense</a> — продукт и управление командами.</span></li>
+        <li><span class="n">07</span><span><a href="https://big-i.ru/" target="_blank" rel="noopener">«Большие идеи» (ex-HBR Россия)</a> и <a href="https://pro.rbc.ru/" target="_blank" rel="noopener">РБК Pro</a>.</span></li>
+        <li><span class="n">08</span><span><a href="https://t.me/savyuk_mentor" target="_blank" rel="noopener">Виктор Савюк, «Наставник» (Telegram)</a>.</span></li>
+        <li><span class="n">09</span><span><a href="https://t.me/zapiskimentora" target="_blank" rel="noopener">«Записки ментора», Ольга Пантелеева (Telegram)</a>.</span></li>
+        <li><span class="n">10</span><span><a href="https://t.me/normalno_delaj" target="_blank" rel="noopener">«Нормально делай» (Telegram)</a>.</span></li>
+        <li><span class="n">11</span><span><a href="https://t.me/out_of_people" target="_blank" rel="noopener">«Out of people» (Telegram)</a> — про команды и людей.</span></li>
+  </ol>
+  <p class="note" style="margin-top:1rem">По форматам лидируют Telegram-каналы и YouTube; подкасты и профильные рассылки — на подхвате.</p>
+</section>
+
+<!-- 16. Дефицит ресурсов -->
+<section class="section wrap" id="s16">
+  <div class="section__head"><span class="section__num">16</span><h2>Каких ресурсов не хватает</h2></div>
+  <p class="bars__cap">Мультивыбор</p>
+  <ul class="bars">
+    <li class="bar"><div class="bar__top"><span class="bar__label">Сообществ профессионалов моей роли/индустрии <span class="delta">изменение с 2022 · №1</span></span><span class="bar__val">53,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="53.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Программ наставничества внутри компании</span><span class="bar__val">42,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="42.4"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Качественных онлайн-курсов</span><span class="bar__val">34,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="34"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Актуальных статей / журналов / блогов</span><span class="bar__val">26,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="26.7"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Конференций и митапов</span><span class="bar__val">25,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="25.7"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Книг на русском про индустрию</span><span class="bar__val">23,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="23.6"></span></span></li>
+  </ul>
+  <p class="takeaway">Как и в 2022, главный дефицит — <strong>сообщество</strong>. Второй по силе запрос — внутреннее наставничество.</p>
+  <p class="bars__cap" style="margin-top:2rem">Из ответов руководителей</p>
+  <div class="quotes">
+    <div class="quote"><p>У меня нет наставника, и чаще всего в работе я чувствую себя очень одиноко. Иногда знакомлюсь с руководителями из своей сферы, чтобы посоветоваться, но чаще самостоятельно тестирую маленькие шаги.</p></div>
+    <div class="quote"><p>Хожу по коллегам на C-level, обсуждаю с ними кейсы и их опыт в похожих ситуациях.</p></div>
+    <div class="quote"><p>Ищу опору — внутри коллектива или внешнюю (ментор, коуч), плюс искусство маленьких шагов.</p></div>
+  </div>
+</section>
+
+<!-- 17. Мотивация -->
+<section class="section wrap" id="s17">
+  <div class="section__head"><span class="section__num">17</span><h2>Мотивация</h2></div>
+  <p class="bars__cap">Выбор до 3 вариантов</p>
+  <ul class="bars">
+    <li class="bar"><div class="bar__top"><span class="bar__label">Интересные и сложные задачи</span><span class="bar__val">65,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="65.4"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Влияние на большое число людей / процессов</span><span class="bar__val">61,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="61.3"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Хороший доход и его рост</span><span class="bar__val">55,5%</span></div><span class="bar__track"><span class="bar__fill" data-w="55.5"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Возможность «растить» сотрудников</span><span class="bar__val">39,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="39.3"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Создавать продукты, улучшающие жизнь</span><span class="bar__val">38,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="38.7"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Команда единомышленников</span><span class="bar__val">20,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="20.4"></span></span></li>
+  </ul>
+  <p class="takeaway">Тройка «интерес → влияние → доход» устойчива относительно 2022.</p>
+</section>
+
+<!-- 18. Перспективы -->
+<section class="section wrap" id="s18">
+  <div class="section__head"><span class="section__num">18</span><h2>Карьерные перспективы на 2 года</h2></div>
+  <p class="bars__cap">Мультивыбор</p>
+  <ul class="bars">
+    <li class="bar"><div class="bar__top"><span class="bar__label">Рост в текущей компании</span><span class="bar__val">51,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="51.8"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Переход в другую компанию</span><span class="bar__val">42,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="42.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Экспертная / консультативная роль</span><span class="bar__val">42,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="42.4"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Увеличение числа людей в подчинении</span><span class="bar__val">37,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="37.2"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Запуск своего бизнеса / проекта</span><span class="bar__val">31,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="31.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Переход в смежную сферу</span><span class="bar__val">12,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="12.6"></span></span></li>
+  </ul>
+  <p class="takeaway">Почти половина рассматривает уход или экспертизу — лояльность текущему работодателю не абсолютна.</p>
+</section>
+
+<!-- 19. Фокусы на год -->
+<section class="section wrap" id="s19">
+  <div class="section__head"><span class="section__num">19</span><h2>Фокусы на год</h2></div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-bottom:1.2rem">19.1 Ключевой фокус компании</h3>
+      <p class="bars__cap">Один вариант</p>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Рост выручки / доли рынка</span><span class="bar__val">47,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="47.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Маржинальность / снижение затрат</span><span class="bar__val">25,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="25.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Новые продукты / рынки</span><span class="bar__val">15,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="15.2"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Внедрение AI</span><span class="bar__val">5,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="5.2"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">19.2 Личные фокусы по команде</h3>
+      <p class="bars__cap">Мультивыбор</p>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Повышение эффективности команды</span><span class="bar__val">68,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="68.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Оптимизация процессов</span><span class="bar__val">60,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="60.2"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Кросс-функциональное взаимодействие</span><span class="bar__val">37,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="37.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Внедрение AI</span><span class="bar__val">29,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="29.3"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Найм / удержание команды</span><span class="bar__val">29,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="29.3"></span></span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="takeaway">На уровне компании правят рост и эффективность; у самих руководителей — эффективность, процессы и уже ощутимая AI-повестка.</p>
+</section>
+
+<!-- 20. Задачи, оценка, сложности -->
+<section class="section wrap" id="s20">
+  <div class="section__head"><span class="section__num">20</span><h2>Задачи, оценка работы и сложности</h2></div>
+  <div class="grid2" style="margin-bottom:var(--sec)">
+    <div>
+      <h3 style="margin-bottom:1.2rem">20.1 Частые задачи</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Коммуникация с руководством / партнёрами</span><span class="bar__val">68,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="68.6"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Срочные / внеплановые задачи</span><span class="bar__val">63,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="63.4"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Планирование дня и приоритизация</span><span class="bar__val">54,5%</span></div><span class="bar__track"><span class="bar__fill" data-w="54.5"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Развитие команды (1-1, менторство)</span><span class="bar__val">49,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="49.2"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Стратегия и цели</span><span class="bar__val">47,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="47.1"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">20.2 Как оценивают свою работу</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Командные KPI / OKR</span><span class="bar__val">69,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="69.6"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Обратная связь руководителя / инвесторов</span><span class="bar__val">61,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="61.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Личные KPI / OKR</span><span class="bar__val">44,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="44"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Качество работ</span><span class="bar__val">42,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="42.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Обратная связь сотрудников</span><span class="bar__val">39,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="39.8"></span></span></li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-bottom:1.2rem">20.3 Что сложнее всего <span class="note" style="font-family:var(--fbody)">(до 3х)</span></h3>
+  <ul class="bars">
+    <li class="bar"><div class="bar__top"><span class="bar__label">Взаимодействие с руководством / инвесторами</span><span class="bar__val">34,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="34"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Решения в неопределённости</span><span class="bar__val">31,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="31.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Внедрение изменений и инструментов</span><span class="bar__val">30,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="30.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Стратегия и цели</span><span class="bar__val">30,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="30.4"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Кросс-функциональное взаимодействие</span><span class="bar__val">27,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="27.2"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Финансы</span><span class="bar__val">26,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="26.7"></span></span></li>
+  </ul>
+  <p class="bars__cap" style="margin-top:2rem">Как справляются</p>
+  <div class="quotes">
+    <div class="quote"><p>Делегирую непонятное, смотрю как сделали, пробую сама.</p></div>
+    <div class="quote"><p>Расширяю зону влияния и задаю свои правила игры.</p></div>
+    <div class="quote"><p>Просто иду вперёд: закидываю идею, согласовываю, прорабатываю план, внедряю несмотря на скрип. С числом итераций появляются шорткаты.</p></div>
+  </div>
+</section>
+
+<!-- 21. Стресс -->
+<section class="section wrap" id="s21">
+  <div class="section__head"><span class="section__num">21</span><h2>Стресс</h2></div>
+  <div class="grid2" style="margin-bottom:var(--sec)">
+    <div class="prose">
+      <p class="lead lead--green">Высокий стресс стал нормой, а не исключением.</p>
+      <p>Свой уровень стресса на 4–5 из 5 оценили <strong>62,3%</strong> руководителей — и лишь <strong>8,9%</strong> на 1–2. В среднем — 3,71 из 5.</p>
+    </div>
+    <div>
+      <p class="bars__cap">Распределение оценок стресса (1–5)</p>
+      <div class="segbar">
+        <span class="segbar__seg" style="width:8.9%;background:#E1E2F2">8,9%</span>
+        <span class="segbar__seg" style="width:28.8%;background:#C7C9E2">28,8%</span>
+        <span class="segbar__seg" style="width:42.9%;background:#A9A2FF">42,9%</span>
+        <span class="segbar__seg" style="width:19.4%;background:#FF743D;color:#fff">19,4%</span>
+      </div>
+      <ul class="segbar__key">
+        <li><span class="d" style="background:#E1E2F2"></span>1–2 · низкий</li>
+        <li><span class="d" style="background:#C7C9E2"></span>3 · средний</li>
+        <li><span class="d" style="background:#A9A2FF"></span>4 · высокий</li>
+        <li><span class="d" style="background:#FF743D"></span>5 · предельный</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-bottom:1.2rem">21.2 Источники стресса</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Нехватка ресурсов / компетенций в команде</span><span class="bar__val">53,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="53.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Высокие ожидания от себя</span><span class="bar__val">52,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="52.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Объём задач и нереалистичные сроки</span><span class="bar__val">47,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="47.6"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Частая смена приоритетов</span><span class="bar__val">39,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="39.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Конфликты в команде</span><span class="bar__val">23,6%</span></div><span class="bar__track"><span class="bar__fill" data-w="23.6"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">21.3 Что помогает</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Спорт</span><span class="bar__val">59,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="59.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Семья / друзья</span><span class="bar__val">56,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="56"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Планирование / приоритизация</span><span class="bar__val">51,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="51.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Отдых и отпуск</span><span class="bar__val">49,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="49.7"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Коуч / психолог</span><span class="bar__val">33,5%</span></div><span class="bar__track"><span class="bar__fill" data-w="33.5"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Поддержка руководителя</span><span class="bar__val">31,4%</span></div><span class="bar__track"><span class="bar__fill" data-w="31.4"></span></span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="takeaway">Стресс почти нормализован; главный источник — не внешнее давление, а высокие требования к себе и дефицит сильной команды. Работа с коучем/психологом — уже мейнстрим (треть).</p>
+  <p class="bars__cap" style="margin-top:2rem">Из ответов руководителей</p>
+  <div class="quotes">
+    <div class="quote"><p>Яйца зажали и побежали. Нет выбора — не разобраться и не справиться. Помогает разгрузить голову и посмотреть на ситуацию отрешённо.</p></div>
+    <div class="quote"><p>Мало что помогает — как раз сейчас стрессовый пик, и внутри компании практически не с кем в комфортном формате этим делиться. Так что спорт и пересмотр достижений.</p></div>
+    <div class="quote"><p>Помогает способность не нести рабочие проблемы в личную жизнь: отношение к работе как к работе очень повышает способность мыслить спокойно.</p></div>
+  </div>
+</section>
+
+<!-- 22. AI -->
+<section class="section wrap" id="s22">
+  <div class="section__head"><span class="section__num">22</span><h2>AI в работе руководителя</h2></div>
+  <div class="grid2" style="margin-bottom:var(--sec)">
+    <div class="prose">
+      <p class="lead lead--green">AI уже в обиходе почти у всех — но как чат-бот ради экономии времени.</p>
+      <p>Только <strong>45,5%</strong> руководителей оценили себя как активных пользователей AI (4–5 из 5), а заметным его эффект назвали <strong>53,8%</strong>. Для остальных это пока редкий или эпизодический инструмент.</p>
+    </div>
+    <div>
+      <p class="bars__cap">22.4 Инструменты, мультивыбор</p>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Чат-боты (ChatGPT / Claude / Gemini)</span><span class="bar__val">91,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="91.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">AI-помощники в офисных приложениях</span><span class="bar__val">16,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="16.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Генерация изображений</span><span class="bar__val">16,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="16.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">AI для анализа данных</span><span class="bar__val">8,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="8.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Вайбкодинг (Cursor, Replit)</span><span class="bar__val">7,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="7.9"></span></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-bottom:var(--sec)">
+    <div>
+      <h3 style="margin-bottom:1.2rem">22.3 Для каких задач</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Тексты</span><span class="bar__val">68,1%</span></div><span class="bar__track"><span class="bar__fill" data-w="68.1"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Генерация идей</span><span class="bar__val">63,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="63.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Анализ данных и отчёты</span><span class="bar__val">48,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="48.2"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Автоматизация рутины</span><span class="bar__val">32,5%</span></div><span class="bar__track"><span class="bar__fill" data-w="32.5"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Презентации / визуализация</span><span class="bar__val">20,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="20.9"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Управленческие решения</span><span class="bar__val">15,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="15.2"></span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1.2rem">22.6 Какой эффект</h3>
+      <ul class="bars">
+        <li class="bar"><div class="bar__top"><span class="bar__label">Экономия времени</span><span class="bar__val">83,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="83.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Более быстрые решения</span><span class="bar__val">56,0%</span></div><span class="bar__track"><span class="bar__fill" data-w="56"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Снижение нагрузки на команду</span><span class="bar__val">29,3%</span></div><span class="bar__track"><span class="bar__fill" data-w="29.3"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Более качественные решения</span><span class="bar__val">18,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="18.8"></span></span></li>
+        <li class="bar"><div class="bar__top"><span class="bar__label">Улучшение взаимодействия в команде</span><span class="bar__val">3,7%</span></div><span class="bar__track"><span class="bar__fill" data-w="3.7"></span></span></li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-bottom:1.2rem">22.2 Барьеры <span class="note" style="font-family:var(--fbody)">(для выбравших 1–3)</span></h3>
+  <ul class="bars">
+    <li class="bar"><div class="bar__top"><span class="bar__label">Не владею инструментами / нет времени разобраться</span><span class="bar__val">26,2%</span></div><span class="bar__track"><span class="bar__fill" data-w="26.2"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Ограничения политики компании / регуляций</span><span class="bar__val">19,9%</span></div><span class="bar__track"><span class="bar__fill" data-w="19.9"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Опасения по качеству / надёжности</span><span class="bar__val">18,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="18.8"></span></span></li>
+    <li class="bar"><div class="bar__top"><span class="bar__label">Не понимаю, где AI полезен</span><span class="bar__val">16,8%</span></div><span class="bar__track"><span class="bar__fill" data-w="16.8"></span></span></li>
+  </ul>
+  <p class="takeaway">AI = чат-бот для текстов и идей, ценность почти исключительно в скорости. Глубокая интеграция в решения и процессы команды пока редкость, а главный барьер — навык и время, а не недоверие.</p>
+  <p class="bars__cap" style="margin-top:2rem">Из ответов руководителей</p>
+  <div class="quotes">
+    <div class="quote"><p>Много читаю на тему — в обнимку с джипити — и тестирую разные подходы на практике.</p></div>
+    <div class="quote"><p>Плачу и ору, потом иду у GPT спрашивать, как сделать то, что никогда раньше не делала.</p></div>
+    <div class="quote"><p>Могу обсудить с GPT и попросить собрать похожие кейсы, сама изучаю вопрос, уточняю у коллег из сферы — так или иначе каждый вызов можно решить.</p></div>
+  </div>
+</section>
+
+<!-- 23. Заключение -->
+<section class="section wrap" id="s23">
+  <div class="section__head"><span class="section__num">23</span><h2>Заключение</h2></div>
+  <div class="portrait">
+    <p class="lead">Главный сдвиг трёх лет: раньше руководитель старался дорасти до роли — теперь старается её выдержать. Внешне он почти не изменился (женщина ~35 лет из IT или финансов, доход в том же диапазоне) — изменилось то, что значит быть руководителем сегодня.</p>
+    <ul class="reflist" style="margin-top:1.6rem">
+      <li><span class="n">→</span><span><strong>Руководитель стал опытнее.</strong> В 2022 это был вчерашний специалист, всего около года в должности; в 2025 — управленец с опытом, который руководит <strong>5–10 лет</strong>, и в подчинении у него уже другие руководители.</span></li>
+      <li><span class="n">→</span><span><strong>Стресс стал нормой.</strong> <strong>62% работают на высоком уровне стресса</strong> (4–5 из 5), и давление идёт не снаружи, а изнутри — от высоких требований к себе и нехватки сильной команды.</span></li>
+      <li><span class="n">→</span><span><strong>Руководителю по-прежнему одиноко.</strong> Как и в 2022, больше всего не хватает <strong>сообщества таких же руководителей</strong> (уже 54%). При этом реже готовы оставаться в компании: почти половина думает сменить работу, уйти в консультанты или запустить своё.</span></li>
+      <li><span class="n">→</span><span><strong>Изменился способ справляться.</strong> Ценность курсов выросла — их отмечает половина респондентов, коуч или психолог есть у трети, AI — почти у всех. Но и обучение, и AI помогают об одном: снять нагрузку, а не прокачать навыки.</span></li>
+      <li><span class="n">→</span><span><strong>Работа стала ближе к российским реалиям.</strong> Международные бренды сменились крупными российскими компаниями, а самым сложным стали уже не финансы или продукт, а работа в неопределённости и общение с начальством и инвесторами.</span></li>
+    </ul>
+    <p class="lead lead--green" style="margin-top:1.6rem">Руководитель 2022 года оценивал себя по росту, руководитель 2025 — по выносливости. Главный вопрос сместился с «как мне вырасти» на «как выдержать и не остаться при этом одному».</p>
+  </div>
+</section>
+
+<!-- Благодарность -->
+<section class="section wrap" id="thanks">
+  <p class="lead" style="max-width:48ch">Спасибо каждому, кто поделился своим опытом и заполнил анкету, — и вам, кто дочитал до конца. Надеемся, исследование помогло взглянуть на свой карьерный трек с другой стороны.</p>
+</section>
+
+<!-- 24. Хвост: CTA + материалы -->
+<section class="section wrap" id="s24">
+  <div class="section__head"><h2>Что дальше</h2></div>
+  <div class="cta-grid">
+    <a class="cta-card" href="#"><h3>Группа руководителей</h3><p>Закрытое сообщество и библиотека по 9 темам управления.</p><span class="go">Вступить →</span></a>
+    <a class="cta-card" href="#"><h3>Интенсив</h3><p>Прокачать управленческие навыки за несколько недель. Скидка 10% участникам.</p><span class="go">Записаться →</span></a>
+    <a class="cta-card" href="#"><h3>Проекты</h3><p>Наводим порядок в управлении компанией — от диагностики до системы.</p><span class="go">Обсудить →</span></a>
+    <a class="cta-card" href="#"><h3>База знаний</h3><p>Гайды по постановке задач, процессам, оргструктуре и метрикам.</p><span class="go">Открыть →</span></a>
+    <a class="cta-card" href="#"><h3>Отзывы</h3><p>Честные истории руководителей о развитии и работе с TYPICAL.</p><span class="go">Читать →</span></a>
+    <a class="cta-card" href="#"><h3>Исследования</h3><p>Прошлые волны и другие публикации TYPICAL.</p><span class="go">Смотреть →</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ ФУТЕР ============================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__logo">
+          <svg width="100%" viewBox="0 0 194 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52.5561 25.8372C52.9824 25.5658 53.4039 25.2898 53.816 24.9857L62.4361 18.6601V30.1229C62.9333 30.1697 63.431 30.1977 63.9374 30.1977C64.4921 30.1977 65.0412 30.1697 65.5812 30.1135V18.618C69.0147 21.1398 72.4488 23.6569 75.8829 26.1788C76.2331 25.7904 76.6029 25.3413 76.9672 24.8359C77.261 24.4242 77.5212 24.0265 77.7441 23.6522C74.7698 21.4673 71.7906 19.287 68.8163 17.102H79.8992C79.9512 16.5874 79.9794 16.0681 79.9794 15.5394C79.9794 15.0107 79.9512 14.4914 79.8992 13.9767H68.8163L77.73 7.43586C77.46 6.98671 77.138 6.50013 76.7639 5.99951C76.4608 5.59713 76.1572 5.23687 75.8688 4.91404L65.5861 12.4608V0.983936C65.0461 0.927791 64.4963 0.899719 63.9423 0.899719C63.4353 0.899719 62.9333 0.927791 62.441 0.974578V12.4233L53.8208 6.09775C53.4086 5.79364 52.9871 5.51759 52.5609 5.24623C49.3496 3.21568 46.4367 2.45772 45.4279 2.21444C44.0828 1.89161 42.2308 1.57813 40 1.58281C40 2.62616 40 3.67419 40 4.71754C43.5002 4.70818 47.0051 5.61117 50.15 7.44523C50.4058 7.59492 50.6616 7.74933 50.9126 7.91311C51.2631 8.13768 51.6136 8.36225 51.9499 8.61492L59.2628 13.9814H47.9808H47.9003V17.1068H47.9808H59.2628L51.9499 22.4732C51.6088 22.7212 51.2583 22.9505 50.9126 23.175C50.6616 23.3341 50.4058 23.4931 50.15 23.6429C47.0051 25.4769 43.5002 26.3799 40 26.3706V29.5194C40.0237 29.5194 40.0474 29.524 40.071 29.524C44.4001 29.5146 48.7339 28.2841 52.5561 25.8372Z" fill="#fff"></path>
+            <path d="M27.4236 25.8372C26.9973 25.5658 26.5758 25.2898 26.1637 24.9857L17.5435 18.6601V30.1276C17.0462 30.1743 16.5489 30.2024 16.0421 30.2024C15.488 30.2024 14.9385 30.1743 14.3986 30.1182V18.618C10.9647 21.1398 7.53086 23.6569 4.09696 26.1788C3.74647 25.7904 3.37703 25.3413 3.01233 24.8359C2.71867 24.4242 2.45817 24.0265 2.23557 23.6522C5.21001 21.4673 8.1892 19.287 11.1636 17.102H0.0805181C0.0284182 16.592 0 16.0727 0 15.5441C0 15.0153 0.0284182 14.496 0.0805181 13.9814H11.1636L2.24977 7.43586C2.51975 6.98671 2.84182 6.50012 3.21599 5.9995C3.51912 5.59713 3.82225 5.23687 4.11117 4.91404L14.3938 12.4608V0.983936C14.9385 0.927791 15.488 0.899719 16.0421 0.899719C16.5489 0.899719 17.051 0.927791 17.5435 0.974578V12.4233L26.1637 6.09775C26.5758 5.79364 26.9973 5.5176 27.4236 5.24623C30.6348 3.21568 33.5477 2.45772 34.5566 2.21444C35.9017 1.89161 37.7536 1.57813 39.9844 1.58281C39.9844 2.62616 39.9844 3.67419 39.9844 4.71754C36.489 4.71286 32.9841 5.61117 29.8391 7.44523C29.5834 7.59492 29.3276 7.74933 29.0765 7.91311C28.7261 8.13768 28.3756 8.36225 28.0393 8.61492L20.7216 13.9814H32.0036H32.0841V17.1068H32.0036H20.7216L28.0346 22.4732C28.3756 22.7212 28.7261 22.9505 29.0718 23.175C29.3229 23.3341 29.5786 23.4932 29.8344 23.6429C32.9794 25.4769 36.4843 26.3799 39.9844 26.3706V29.5193C39.9607 29.5193 39.937 29.524 39.9134 29.524C35.5796 29.5146 31.2459 28.2842 27.4236 25.8372Z" fill="#fff"></path>
+            <path d="M95.4129 16.5736H90.3594V13.977H103.73V16.5736H98.6528V30.2167H95.4129V16.5736Z" fill="#fff"></path>
+            <path d="M108.258 13.9764L112.085 20.7651L115.983 13.9764H119.678L113.624 23.9467V30.2208H110.385V23.9045L104.469 13.981H108.258V13.9764Z" fill="#fff"></path>
+            <path d="M126.88 13.9769C130.257 13.9769 134.108 14.4494 134.108 19.3527C134.108 23.498 130.754 24.5039 126.97 24.5039H124.498V30.2166H121.258V13.9769H126.88ZM124.502 16.4846V22.0195H127.178C129.196 22.0195 130.783 21.5282 130.783 19.3761C130.783 16.7092 128.722 16.4846 126.956 16.4846H124.502Z" fill="#fff"></path>
+            <path d="M164.359 24.8877C163.928 28.1581 161.186 30.5114 157.245 30.5114C152.371 30.5114 149.562 27.1942 149.562 22.0196C149.562 16.8871 152.556 13.6868 157.335 13.6868C161.186 13.6868 163.819 15.8578 164.359 19.2452H161.276C160.665 16.9806 159.121 16.2414 157.312 16.2414C154.82 16.2414 152.916 18.2579 152.916 22.0196C152.916 25.8936 154.82 27.9569 157.198 27.9569C159.145 27.9569 160.755 27.0819 161.276 24.8877H164.359Z" fill="#fff"></path>
+            <path d="M171.01 13.9769H174.273L180.416 30.2213H176.902L175.746 26.9275H169.357L168.201 30.2213H164.891L171.01 13.9769ZM170.285 24.3027H174.818L172.554 17.8929L170.285 24.3027Z" fill="#fff"></path>
+            <path d="M185.474 27.6195H193.474V30.2161H182.234V13.9764H185.474V27.6195Z" fill="#fff"></path>
+            <path d="M148.083 27.6106H143.464V16.5735H148.083V13.9769H135.578V16.5735H140.196V27.6106H135.578V30.2072H148.083V27.6106Z" fill="#fff"></path>
+          </svg>
+        </div>
+        <p style="color:rgba(255,255,255,.6); max-width:34ch; font-size:.95rem">Нигде не учат быть руководителем — мы в TYPICAL хотим это исправить.</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="mailto:hello@typical.company">hello@typical.company</a>
+        <a href="#">Telegram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">YouTube</a>
+      </div>
+      <div>
+        <h4>Рассылка</h4>
+        <p style="color:rgba(255,255,255,.6); font-size:.95rem; margin:0">Письма о развитии руководителей — без спама.</p>
+        <form class="footer__sub" onsubmit="return false;">
+          <input type="email" placeholder="E-mail">
+          <button type="submit">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>ИП Розова Валерия Андреевна</span>
+      <span><a href="#" style="display:inline">Политика конфиденциальности</a> · <a href="#" style="display:inline">Публичная оферта</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // --- Оглавление: собрать из H2 разделов ---
+  var toc = document.getElementById('toc');
+  var btn = document.getElementById('tocBtn');
+  var list = document.getElementById('tocList');
+  function closeToc(){ toc.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); }
+  var groups = [
+    {t:'О исследовании',        ids:['s1','s2','s3']},
+    {t:'Портрет руководителя',  ids:['s4','s5','s6','s7','s8','s9']},
+    {t:'Компетенции и развитие',ids:['s10','s11','s12','s13','s14','s15','s16']},
+    {t:'Мотивация и планы',     ids:['s17','s18','s19','s20']},
+    {t:'Стресс и AI',           ids:['s21','s22']},
+    {t:'Итоги',                 ids:['s23','s24']}
+  ];
+  groups.forEach(function(g){
+    var links = g.ids.map(function(id){ return document.getElementById(id); })
+                     .filter(function(sec){ return sec && sec.querySelector('h2'); });
+    if(!links.length) return;
+    var gl = document.createElement('li');
+    gl.className = 'toc__group';
+    gl.textContent = g.t;
+    list.appendChild(gl);
+    links.forEach(function(sec){
+      var h2 = sec.querySelector('h2');
+      var num = sec.querySelector('.section__num');
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + sec.id;
+      a.innerHTML = (num ? '<span class="n">'+num.textContent+'</span>' : '<span class="n"></span>') +
+                    '<span>'+ h2.childNodes[0].textContent.trim() +'</span>';
+      a.addEventListener('click', closeToc);
+      li.appendChild(a); list.appendChild(li);
+    });
+  });
+  btn.addEventListener('click', function(){
+    var open = toc.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if(!toc.contains(e.target)){ toc.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); }
+  });
+
+  // --- Анимация диаграмм при появлении (бары, колонки, lollipop) ---
+  function apply(el){
+    if(el.classList.contains('col__fill')){ el.style.height = el.getAttribute('data-h') + '%'; }
+    else if(el.classList.contains('lolli__dot')){ el.style.left = el.getAttribute('data-w') + '%'; }
+    else { el.style.width = el.getAttribute('data-w') + '%'; } // bar__fill, lolli__stem
+  }
+  var fills = document.querySelectorAll('.bar__fill,.col__fill,.lolli__stem,.lolli__dot');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ apply(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold:.2});
+    fills.forEach(function(f){ io.observe(f); });
+  } else {
+    fills.forEach(apply);
+  }
+
+  // --- Форма скачивания (заглушка) ---
+  var df = document.getElementById('dform');
+  df.addEventListener('submit', function(e){
+    e.preventDefault();
+    df.classList.add('is-done');
+    df.innerHTML = '<p class="lead" style="color:var(--green);margin:0">Спасибо! Ссылка на PDF ушла на вашу почту.</p>';
+  });
+})();
+</script>
+</body>
+</html>
